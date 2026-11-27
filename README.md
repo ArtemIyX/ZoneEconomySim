@@ -1,7 +1,6 @@
 <div align="center">
 
-  <!-- Replace the placeholder below with <img src="docs/images/header.png" alt="Zone Economy stress test banner">. -->
-  <p><em>Header image placeholder</em></p>
+  <img src="docs/images/header.jpg" alt="econsim — Zone Economy stress test banner">
 
   <h1>econsim</h1>
   <p>Zone Economy stress test</p>
