@@ -1,0 +1,18 @@
+# simulation output
+out*/
+*.log
+robustness_results.json
+sweep_results.json
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
