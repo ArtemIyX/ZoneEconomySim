@@ -1,0 +1,1518 @@
+{
+  "_comment": "Every number here comes from the Zone Economy design doc (v2). Money is in LS; the core converts to integer cents.",
+  "items": {
+    "_note": "Modders describe items, never price them. effort_days: work-days for a typical stalker to find, make or bring in one unit. danger_tier 1-3: where it comes from. need_class: essential / comfort / luxury. source: import / local / loot / rare. Values below are back-solved from the old LS price table at 17.9 LS per day.",
+    "bread": {
+      "cat": "food",
+      "effort_days": 0.083799,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "import",
+      "kg": 0.4
+    },
+    "canned": {
+      "cat": "food",
+      "effort_days": 0.167598,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "import",
+      "kg": 0.5
+    },
+    "water": {
+      "cat": "water",
+      "effort_days": 0.044693,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "import",
+      "kg": 0.5
+    },
+    "bandage": {
+      "cat": "meds",
+      "effort_days": 0.111732,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "import",
+      "kg": 0.05
+    },
+    "medkit": {
+      "cat": "meds",
+      "effort_days": 1.396648,
+      "danger_tier": 1,
+      "need_class": "comfort",
+      "source": "import",
+      "kg": 0.3
+    },
+    "ammo545_pack": {
+      "cat": "ammo",
+      "effort_days": 0.502793,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "import",
+      "kg": 0.33,
+      "_note": "30 rounds x 0.30"
+    },
+    "ammo545_ap": {
+      "cat": "ammo",
+      "effort_days": 1.160292,
+      "danger_tier": 2,
+      "need_class": "comfort",
+      "source": "import",
+      "kg": 0.33
+    },
+    "rifle_t1": {
+      "cat": "weapons",
+      "effort_days": 13.96648,
+      "danger_tier": 1,
+      "need_class": "comfort",
+      "source": "import",
+      "kg": 3.5
+    },
+    "rifle_t3": {
+      "cat": "weapons",
+      "effort_days": 51.568543,
+      "danger_tier": 2,
+      "need_class": "comfort",
+      "source": "import",
+      "kg": 3.6
+    },
+    "vest_t3": {
+      "cat": "armor",
+      "effort_days": 34.379029,
+      "danger_tier": 2,
+      "need_class": "comfort",
+      "source": "import",
+      "kg": 6.0
+    },
+    "parts": {
+      "cat": "parts",
+      "effort_days": 2.234637,
+      "danger_tier": 1,
+      "need_class": "comfort",
+      "source": "loot",
+      "kg": 0.4
+    },
+    "creature_part": {
+      "cat": "creature",
+      "effort_days": 1.504083,
+      "danger_tier": 2,
+      "need_class": "comfort",
+      "source": "loot",
+      "kg": 1.0
+    },
+    "rare_common": {
+      "cat": "rare",
+      "effort_days": 6.446068,
+      "danger_tier": 2,
+      "need_class": "luxury",
+      "source": "rare",
+      "kg": 0.3
+    },
+    "rare_rare": {
+      "cat": "rare",
+      "effort_days": 29.576076,
+      "danger_tier": 3,
+      "need_class": "luxury",
+      "source": "rare",
+      "kg": 0.3
+    },
+    "scrap": {
+      "cat": "junk",
+      "effort_days": 0.083799,
+      "danger_tier": 1,
+      "need_class": "comfort",
+      "source": "loot",
+      "kg": 1.0
+    },
+    "meat": {
+      "cat": "food",
+      "effort_days": 0.111732,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "local",
+      "kg": 0.5,
+      "_note": "local: hunters"
+    },
+    "battery_charge": {
+      "cat": "power",
+      "effort_days": 0.111732,
+      "danger_tier": 1,
+      "need_class": "essential",
+      "source": "local",
+      "kg": 0.1,
+      "_note": "one charge for NVG/detector/PDA, 0.5 kWh from a hub grid"
+    },
+    "mil_optic": {
+      "cat": "optics",
+      "effort_days": 7.735281,
+      "danger_tier": 2,
+      "need_class": "luxury",
+      "source": "import",
+      "kg": 0.5,
+      "_note": "contraband in Middle and Deep"
+    },
+    "ammo_ap_mil": {
+      "cat": "mil_ammo",
+      "effort_days": 1.718951,
+      "danger_tier": 2,
+      "need_class": "luxury",
+      "source": "import",
+      "kg": 0.33,
+      "_note": "military AP pack, contraband in Middle"
+    },
+    "stim_combat": {
+      "cat": "stims",
+      "effort_days": 2.578427,
+      "danger_tier": 2,
+      "need_class": "luxury",
+      "source": "import",
+      "kg": 0.1,
+      "_note": "combat stimulant, contraband in Deep"
+    }
+  },
+  "living": {
+    "_note": "Living economy (sim-first prototype). NPC archetypes, churn, local production, hub power grids, trade orders, contraband. All values are model assumptions to be tuned.",
+    "population": {
+      "_note": "Squads per region by archetype (4 members each).",
+      "Outer": {
+        "rookie": 3,
+        "farmer": 1,
+        "hunter": 1,
+        "salvager": 1,
+        "bandit": 1,
+        "soldier": 1
+      },
+      "Middle": {
+        "veteran": 2,
+        "bandit": 2,
+        "soldier": 2,
+        "hunter": 1,
+        "npc_trader": 1
+      },
+      "Deep": {
+        "veteran": 3,
+        "bandit": 1,
+        "soldier": 2,
+        "scientist": 1,
+        "npc_trader": 1
+      },
+      "Farmlands": {
+        "farmer": 3,
+        "hunter": 2,
+        "rookie": 1,
+        "bandit": 1
+      },
+      "Industrial": {
+        "salvager": 2,
+        "veteran": 1,
+        "soldier": 1,
+        "bandit": 1,
+        "npc_trader": 1
+      },
+      "Lab": {
+        "scientist": 2,
+        "soldier": 2,
+        "veteran": 1,
+        "npc_trader": 1
+      }
+    },
+    "archetypes": {
+      "rookie": {
+        "income": 0.9,
+        "ammo": 0.5,
+        "meds": 0.8,
+        "ap_share": 0.0,
+        "batteries": 0,
+        "death": 0.004,
+        "start_ls": {
+          "days": 3.351955
+        }
+      },
+      "veteran": {
+        "income": 1.25,
+        "ammo": 1.5,
+        "meds": 1.5,
+        "ap_share": 0.3,
+        "batteries": 1,
+        "death": 0.002,
+        "start_ls": {
+          "days": 22.346369
+        }
+      },
+      "bandit": {
+        "income": 0.6,
+        "ammo": 1.0,
+        "meds": 1.0,
+        "ap_share": 0.1,
+        "batteries": 0,
+        "death": 0.006,
+        "start_ls": {
+          "days": 6.703911
+        },
+        "robbery_share": 0.4
+      },
+      "soldier": {
+        "income": 1.0,
+        "ammo": 1.0,
+        "meds": 1.0,
+        "ap_share": 0.1,
+        "batteries": 1,
+        "death": 0.003,
+        "start_ls": {
+          "days": 11.173184
+        },
+        "salary": true
+      },
+      "npc_trader": {
+        "income": 0.7,
+        "ammo": 0.5,
+        "meds": 1.0,
+        "ap_share": 0.0,
+        "batteries": 1,
+        "death": 0.002,
+        "start_ls": {
+          "days": 33.519553
+        },
+        "haul_kg": 15,
+        "min_margin": 0.06
+      },
+      "scientist": {
+        "income": 1.1,
+        "ammo": 0.3,
+        "meds": 1.0,
+        "ap_share": 0.0,
+        "batteries": 2,
+        "death": 0.002,
+        "start_ls": {
+          "days": 27.932961
+        },
+        "sample_chance": 0.1
+      },
+      "farmer": {
+        "income": 0.3,
+        "ammo": 0.2,
+        "meds": 0.8,
+        "ap_share": 0.0,
+        "batteries": 0,
+        "death": 0.002,
+        "start_ls": {
+          "days": 5.586592
+        },
+        "produces": {
+          "bread": 16
+        }
+      },
+      "hunter": {
+        "income": 0.3,
+        "ammo": 1.0,
+        "meds": 1.0,
+        "ap_share": 0.0,
+        "batteries": 0,
+        "death": 0.004,
+        "start_ls": {
+          "days": 8.379888
+        },
+        "produces": {
+          "meat": 8,
+          "creature_part": 3
+        }
+      },
+      "salvager": {
+        "income": 0.3,
+        "ammo": 0.5,
+        "meds": 0.8,
+        "ap_share": 0.0,
+        "batteries": 0,
+        "death": 0.003,
+        "start_ls": {
+          "days": 5.586592
+        },
+        "produces": {
+          "scrap": 10,
+          "parts": 1
+        }
+      }
+    },
+    "churn": {
+      "leave_if_savings_days_over": 9,
+      "leave_chance_per_day": 0.05,
+      "respawn_after_days": [
+        5,
+        15
+      ],
+      "loot_share_to_bandits": 0.5
+    },
+    "production": {
+      "local_price_share": 0.5,
+      "_note": "Traders pay local producers 0.5x base (imports cost 0.7x). Imports fill whatever local supply can't.",
+      "producer_raid_chance_per_region_day": 0.0125,
+      "well_water_per_day": 140,
+      "purifier_kwh_per_100_water": 5
+    },
+    "grid": {
+      "_note": "Per-hub solar + wind kW-day capacity; season factors [Autumn, Winter, Spring, Summer]. Priority: relay, purifier, cold storage, charging.",
+      "capacity": {
+        "Outer": [
+          40,
+          20
+        ],
+        "Middle": [
+          30,
+          20
+        ],
+        "Deep": [
+          20,
+          25
+        ],
+        "Farmlands": [
+          30,
+          25
+        ],
+        "Industrial": [
+          25,
+          20
+        ],
+        "Lab": [
+          35,
+          15
+        ]
+      },
+      "sun_by_season": [
+        0.8,
+        0.4,
+        1.0,
+        1.3
+      ],
+      "wind_by_season": [
+        1.0,
+        1.3,
+        1.0,
+        0.7
+      ],
+      "relay_kwh": 15,
+      "cold_storage_kwh": 10,
+      "kwh_per_charge": 0.5,
+      "sabotage_chance_per_hub_day": 0.012,
+      "sabotage_capacity": 0.3,
+      "sabotage_days": 10,
+      "charge_price_signal_per_shortfall": 2.0
+    },
+    "orders": {
+      "post_below_target_share": 0.3,
+      "premium": 1.05,
+      "deadline_days": 5,
+      "npc_fill_chance_per_day": 0.25
+    },
+    "contraband": {
+      "_note": "Each contraband good is legal (sold) in Outer and banned in some regions, where fences pay a black-market premium. Smugglers choose a road: main (more searches) or back roads (fewer searches, longer trip).",
+      "items": {
+        "mil_optic": {
+          "banned_in": [
+            "Middle",
+            "Deep",
+            "Lab"
+          ]
+        },
+        "ammo_ap_mil": {
+          "banned_in": [
+            "Middle",
+            "Industrial"
+          ]
+        },
+        "stim_combat": {
+          "banned_in": [
+            "Deep",
+            "Lab"
+          ]
+        }
+      },
+      "source_stock": 20,
+      "black_market_premium": 1.35,
+      "roads": {
+        "main": {
+          "search": 0.15,
+          "travel_mult": 1.0
+        },
+        "back": {
+          "search": 0.05,
+          "travel_mult": 1.5
+        }
+      },
+      "fine_share": 0.2
+    },
+    "expeditions": {
+      "_note": "Lost expeditions (designed 2026-11-23): a rich squad on its leave roll retires (60%) or goes on an expedition into the Heart of the zone (40%). It carries all its cash, is away 5-15 days, then either returns (35%) with rare finds worth +50% of what it carried (sold to a research buyer: no new money) or is lost and never found (65%): pure burn. Expected burn ~48% of what is carried.",
+      "share_of_leavers": 0.18,
+      "days": [
+        5,
+        15
+      ],
+      "return_chance": 0.35,
+      "return_gain": 0.5
+    }
+  },
+  "regions": {
+    "_note": "Six regions. 'baseline' = permanent regional price multipliers per category (geography: what is produced locally, how far from the border). The price-index check measures each region against its own baseline. Players progress along player_path; NPCs, traders and smugglers use every region.",
+    "Outer": {
+      "tier": 1,
+      "risk_spread": 0.0,
+      "loss_chance": 0.05,
+      "hub": "Border Camp",
+      "traders": [
+        "research",
+        "scrap"
+      ],
+      "wants": {},
+      "baseline": {}
+    },
+    "Farmlands": {
+      "tier": 1,
+      "risk_spread": 0.02,
+      "loss_chance": 0.08,
+      "hub": "Farm Market",
+      "traders": [],
+      "wants": {
+        "ammo": 1.2,
+        "meds": 1.15
+      },
+      "baseline": {
+        "food": 0.8,
+        "creature": 0.9,
+        "ammo": 1.1,
+        "meds": 1.1
+      }
+    },
+    "Middle": {
+      "tier": 2,
+      "risk_spread": 0.05,
+      "loss_chance": 0.15,
+      "hub": "Swamp Bar",
+      "traders": [],
+      "wants": {},
+      "baseline": {}
+    },
+    "Industrial": {
+      "tier": 2,
+      "risk_spread": 0.06,
+      "loss_chance": 0.15,
+      "hub": "Rust Works",
+      "traders": [
+        "scrap"
+      ],
+      "wants": {
+        "food": 1.3,
+        "water": 1.2
+      },
+      "baseline": {
+        "parts": 0.85,
+        "weapons": 0.85,
+        "armor": 0.9,
+        "junk": 0.85,
+        "food": 1.2,
+        "water": 1.15
+      }
+    },
+    "Deep": {
+      "tier": 3,
+      "risk_spread": 0.12,
+      "loss_chance": 0.3,
+      "hub": "Deep Outpost",
+      "traders": [
+        "research"
+      ],
+      "wants": {
+        "food": 1.5,
+        "water": 1.3,
+        "ammo": 1.4,
+        "meds": 1.2
+      },
+      "baseline": {
+        "food": 1.3,
+        "ammo": 1.2,
+        "meds": 1.2,
+        "water": 1.2
+      }
+    },
+    "Lab": {
+      "tier": 3,
+      "risk_spread": 0.1,
+      "loss_chance": 0.25,
+      "hub": "Lab Station",
+      "traders": [
+        "research"
+      ],
+      "wants": {
+        "food": 1.4,
+        "water": 1.2
+      },
+      "baseline": {
+        "rare": 1.15,
+        "meds": 0.9,
+        "food": 1.3,
+        "ammo": 1.15
+      }
+    }
+  },
+  "market": {
+    "epsilon": 0.25,
+    "inv_smoothing_days": 2.0,
+    "signal_cap": 2.5,
+    "inv_clamp": [
+      0.6,
+      2.0
+    ],
+    "spread_min": 0.15,
+    "spread_cheap": 0.45,
+    "spread_cheap_ref": {
+      "days": 1.117318
+    },
+    "spread_floor_after_haggle": 0.12,
+    "haggle_max_reduction": 0.3,
+    "drift_amp_max": 0.08,
+    "drift_sigma": 0.04,
+    "drift_half_life_days": 2.0,
+    "_guard_note": "Exploit guards. A bid in a hub never exceeds (1 - same_hub_guard_margin) x the lowest fully haggled ask there; barter back to the same trader never exceeds (1 - barter_guard_margin) x its fully haggled ask. The core clamps both margins to 0.01-0.5, so no tuning or mod can turn a same-hub or barter-back round trip profitable.",
+    "same_hub_guard_margin": 0.05,
+    "barter_guard_margin": 0.1,
+    "index_half_life_days": 12.0,
+    "index_k_flow": 0.04,
+    "index_clamp": [
+      0.4,
+      3.0
+    ],
+    "condition_exp": 1.6,
+    "maxcond_exp": 0.5,
+    "scrap_floor": 0.05,
+    "liquidity": {
+      "_note": "Core rule: a buyer whose cash is below full_at of its pool lowers bids (x (cash/pool/full_at)^exp, never below floor).",
+      "full_at": 0.5,
+      "exp": 0.7,
+      "floor": 0.35
+    },
+    "velocity": {
+      "_note": "Core rule (demand pressure): price x (short/long average of sales value)^beta per category; zone-wide with a regional_weight share per region.",
+      "short_days": 12,
+      "long_days": 60,
+      "beta": 1.4,
+      "clamp": [
+        0.55,
+        1.9
+      ],
+      "warmup_days": 30,
+      "min_daily_value": {
+        "days": 0.27933
+      },
+      "regional_weight": 0.1
+    },
+    "flow_unit": {
+      "days": 0.558659
+    },
+    "_flow_note": "flow_unit: the value of one unit of demand flow in the shortage index (was a hard-coded 10 LS).",
+    "cost_memory": {
+      "_note": "Cost-basis memory (redesign step 4). Each trader keeps a moving average of what it paid per item; asks x (cost basis / normal acquisition cost)^weight, clamped. Anchor gravity pulls the basis back to normal with anchor_half_life_days. Off until the unit migration is confirmed.",
+      "enabled": false,
+      "weight": 0.5,
+      "learn_rate": 0.15,
+      "anchor_half_life_days": 90,
+      "clamp": [
+        0.75,
+        1.35
+      ],
+      "default_acquisition_share": 0.7,
+      "only_imports": false
+    }
+  },
+  "long_run": {
+    "_note": "Doc section 'Long-run economy (600+ days)'. A game year = 4 seasons x 50 days = 200 game days.",
+    "days_per_year": 200,
+    "inflation_per_year": 0.01,
+    "tenure_per_year": 0.2,
+    "tenure_cap": 2.0,
+    "tenure_repair_cap": 1.5,
+    "tenure_outer_floor": true,
+    "tenure_visibility_full_at": 50,
+    "_tenure_c_note": "Option C: basic survival in Outer is always 1x (a floor to restart from); above it, tenure's extra cost is scaled by Notoriety / 50 (capped at 1).",
+    "_tenure_note": "Lever 3: tenure scales the full cost of living - food/water/ammo/meds needs and all service costs (repairs, rent, fees) - never trader prices. +25%/year, cap 2.0x from year 4.",
+    "wealth_drag_tiers": [
+      [
+        {
+          "days": 279.329609
+        },
+        0.01
+      ],
+      [
+        {
+          "days": 558.659218
+        },
+        0.03
+      ],
+      [
+        {
+          "days": 1117.318436
+        },
+        0.06
+      ]
+    ],
+    "_drag_note": "Wealth drag applies to visible wealth: wallet + bank x bank_visibility (drag_counts_bank 1 = on).",
+    "dls_account_cap": {
+      "days": 558.659218
+    },
+    "cash_robbery_per_week": 0.05,
+    "_money_location_note": "Lever 2: a personal dLS account holds at most ~10k; money above it is physical cash, which is robbed ~3%/week on average and is fully visible to Notoriety.",
+    "bank_min_deposit": {
+      "days": 558.659218
+    },
+    "bank_max_per_bank": {
+      "days": 837.988827
+    },
+    "bank_visibility": 0.5,
+    "bank_interest_per_year": 0.0075,
+    "notoriety": {
+      "_note": "Model of the doc's Notoriety: target from visible gear and wealth, rises fast, fades ~2 pts/week. Weekly costs per band are model assumptions.",
+      "kit_value_per_point": {
+        "days": 16.759777
+      },
+      "wealth_per_point": {
+        "days": 11.173184
+      },
+      "rise_per_day": 5,
+      "fade_per_week": 2,
+      "bands": [
+        30,
+        60,
+        85
+      ],
+      "weekly_cost_by_band": {
+        "days": [
+          0.0,
+          1.396648,
+          8.379888,
+          55.865922
+        ]
+      },
+      "weekly_wealth_share_by_band": [
+        0,
+        0,
+        0.01,
+        0.03
+      ],
+      "legend_ambush_gear_damage_per_week": 0.05,
+      "contract_bonus_by_band": [
+        1.0,
+        1.1,
+        1.15,
+        1.25
+      ]
+    },
+    "shocks": {
+      "_note": "About one per season, telegraphed: 'defend' is the chance a prepared player avoids it.",
+      "per_season": 1,
+      "types": {
+        "emission": {
+          "weight": 3,
+          "defend": 0.6,
+          "gear_repair_share": 0.15
+        },
+        "cache_raid": {
+          "weight": 2,
+          "defend": 0.5,
+          "wallet_loss": 0.15
+        },
+        "bank_failure": {
+          "weight": 1,
+          "defend": 0.0,
+          "bank_haircut": 0.3
+        },
+        "rare_glut": {
+          "weight": 2,
+          "signal": 0.6,
+          "days": 50
+        },
+        "severe_winter": {
+          "weight": 2,
+          "consumption": 1.5,
+          "days": 20
+        }
+      }
+    },
+    "send_home_share_of_surplus_per_week": 0.1,
+    "drag_counts_bank": 1,
+    "bank_topup_min": {
+      "days": 27.932961
+    },
+    "soft_cap": {
+      "days": 558.659218
+    }
+  },
+  "npc_income": {
+    "pay_vs_need": [
+      1.0,
+      1.15
+    ],
+    "savings_taper_days": [
+      8,
+      25
+    ],
+    "_note": "NPC income = needs priced at real asks x 1.0-1.15 (raised from 0.95-1.1 when the labour market was normalized: the raise used to be hidden in it). Income tapers to zero between the savings_taper_days.",
+    "gear_wear_per_member_tier": {
+      "days": 0.446927
+    },
+    "default_need": {
+      "days": 2.793296
+    },
+    "nonliving_wallet": {
+      "days": 3.351955
+    }
+  },
+  "traders": {
+    "buyer_cash_region_mult": [
+      1,
+      2,
+      4
+    ],
+    "_note": "Buyer cash pools scale with region tier (Outer/Middle/Deep): one 1,500 LS pool everywhere ran dry in Deep, where a single hunt grosses ~600 LS.",
+    "pool": {
+      "days": {
+        "general": 167.597765,
+        "fence": 139.664804,
+        "medic": 67.039106,
+        "hunter": 83.798883,
+        "research": 335.195531,
+        "scrap": 44.692737
+      }
+    },
+    "_pool_note": "Trader cash pools by role, in days of living (were hard-coded in world.py).",
+    "float": {
+      "_note": "General traders' working capital = need_cycles x (NPC necessities per restock cycle at import cost) + durable_share x (import value of the rest of the shelf). Was 1.5x the whole shelf, so adding items added money.",
+      "need_cycles": 13,
+      "durable_share": 0.1
+    }
+  },
+  "exchange": {
+    "p2p_band": [
+      0.95,
+      1.03
+    ],
+    "official_fee": [
+      0.03,
+      0.08
+    ]
+  },
+  "contracts": {
+    "daily_cost_by_tier": {
+      "days": {
+        "1": 4.469274,
+        "2": 8.938547,
+        "3": 17.877095
+      }
+    },
+    "_daily_cost_note": "Actual cost of a working day per region with tiered upkeep (survival + upkeep + ammo + meds), hand-computed. The old 120/400/1,200 came from the doc's pacing table and overpaid contracts 2-4x in Middle and Deep.",
+    "max_per_day": 0.5,
+    "region_risk_premium": [
+      1.0,
+      1.3,
+      1.6
+    ],
+    "_risk_note": "Pay multiplier by region (Outer/Middle/Deep): the cost-of-living formula alone left Deep contracts paying less than Deep hunting.",
+    "_max_per_day_note": "Stands in for the doc's 3 slots per giver + cooldowns: about one contract every 2 game days.",
+    "types": {
+      "delivery": {
+        "margin": [
+          1.2,
+          1.3
+        ],
+        "days": [
+          0.5,
+          1.0
+        ],
+        "fail": 0.05,
+        "loss_frac": 0.3
+      },
+      "scout": {
+        "margin": [
+          1.2,
+          1.3
+        ],
+        "days": [
+          0.5,
+          1.0
+        ],
+        "fail": 0.05,
+        "loss_frac": 0.3
+      },
+      "escort": {
+        "margin": [
+          1.2,
+          1.4
+        ],
+        "days": [
+          1.0,
+          2.0
+        ],
+        "fail": 0.15,
+        "loss_frac": 0.6
+      },
+      "hunt": {
+        "margin": [
+          1.1,
+          1.8
+        ],
+        "days": [
+          1.0,
+          2.0
+        ],
+        "fail": 0.2,
+        "loss_frac": 0.6
+      },
+      "bounty": {
+        "margin": [
+          1.1,
+          1.4
+        ],
+        "days": [
+          1.0,
+          4.0
+        ],
+        "fail": 0.35,
+        "loss_frac": 1.0
+      }
+    },
+    "consumables_per_tier": {
+      "days": 0.558659
+    }
+  },
+  "gear_curve": {
+    "tiers": [
+      {
+        "tier": 1,
+        "eff": 1.0,
+        "items": {
+          "rifle_t1": 1
+        },
+        "extra": {
+          "days": 16.759777
+        }
+      },
+      {
+        "tier": 2,
+        "eff": 1.25,
+        "items": {
+          "rifle_t1": 1
+        },
+        "extra": {
+          "days": 53.631285
+        }
+      },
+      {
+        "tier": 3,
+        "eff": 1.55,
+        "items": {
+          "rifle_t3": 1
+        },
+        "extra": {
+          "days": 80.446927
+        }
+      },
+      {
+        "tier": 4,
+        "eff": 1.95,
+        "items": {
+          "rifle_t3": 1,
+          "vest_t3": 1
+        },
+        "extra": {
+          "days": 220.111732
+        }
+      },
+      {
+        "tier": 5,
+        "eff": 2.45,
+        "items": {
+          "rifle_t3": 1,
+          "vest_t3": 1,
+          "mil_optic": 1
+        },
+        "extra": {
+          "days": 382.122905
+        }
+      }
+    ],
+    "kit_multiplier": 2.2,
+    "upkeep_per_heavy_outing": 0.1,
+    "upkeep_by_tier": [
+      0.03,
+      0.05,
+      0.045,
+      0.04,
+      0.035
+    ],
+    "_upkeep_note": "upkeep_by_tier overrides upkeep_per_heavy_outing when present; delete it to test the flat 10% rule.",
+    "_kit_note": "Kit price = (sum of the listed items' prices + extra) / kit_multiplier, then x kit_multiplier in code. extra covers clothes, helmet, tools, spare ammo. A modded rifle's price flows into kits."
+  },
+  "survival": {
+    "food_per_day": {
+      "days": 0.363128
+    },
+    "water_per_day": {
+      "days": 0.139665
+    },
+    "bunk_per_day": {
+      "days": 0.446927
+    }
+  },
+  "sim_agents": {
+    "_note": "MODEL assumptions for the scripted players, not economy rules. A typical outing grosses ~100 / ~250 / ~600 LS (Outer / Middle / Deep) against ~80 / ~160 / ~320 LS of daily cost: a thin margin in Outer, a danger premium deeper (doc pacing nets: ~25 / ~100 / ~280 LS per day). Index = region tier 1..3.",
+    "loot_kills_by_region": [
+      2.4,
+      2.75,
+      4.3
+    ],
+    "loot_t3_rifle_share_by_region": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "hunt_parts_by_region": [
+      3.5,
+      4.5,
+      6.0
+    ],
+    "hunt_value_mult_by_region": [
+      1.3,
+      2.2,
+      3.6
+    ],
+    "starter_loan_repay_above": {
+      "days": 8.379888
+    },
+    "charity_below_ls": {
+      "days": 0.27933
+    },
+    "debris_scrap_per_day": [
+      3,
+      6
+    ],
+    "deferred_upkeep_eff_penalty": 0.8,
+    "adapt_window_days": 14,
+    "road_cost_per_day": {
+      "days": 1.396648
+    },
+    "yield_eff_exponent": 0.7,
+    "smuggle_min_capital": {
+      "days": 67.039106
+    },
+    "smuggle_max_stake_share": 0.3,
+    "_adapt_note": "Players adapt: after 14 days of net losses they switch to their best-paying activity for 14 days, and move to a cheaper region if even that loses.",
+    "downgrade_when_deferred_over_kit_share": 0.25,
+    "upgrade_wallet_mult": 1.2,
+    "move_deeper_buffer_days": 2,
+    "min_gear_tier_by_region": [
+      1,
+      1,
+      2
+    ],
+    "_gating_note": "Regions gate by danger and affordability (doc: danger + reputation), not gear tier: Middle opens with tier-1 gear, Deep needs tier 2.",
+    "endgame": {
+      "_note": "Doc v1 sinks a Deep player uses once they have a buffer: companion wages, patrol sponsorship, faction investment, AP ammo on top-tier gear. Spending habits are model assumptions.",
+      "buffer_kit_refreshes": 1.0,
+      "buffer_days": 5,
+      "companion_from_wallet": {
+        "days": 167.597765
+      },
+      "companion_wage_per_day": {
+        "days": 1.396648
+      },
+      "companion_eff_bonus": 1.15,
+      "patrol_legs": 3,
+      "patrol_cost_per_leg_week": {
+        "days": 8.379888
+      },
+      "invest_share_of_surplus_per_day": 0.15,
+      "invest_chunk": {
+        "days": [
+          83.798883,
+          418.994413
+        ]
+      },
+      "ap_ammo_share_from_tier": 4,
+      "ap_ammo_share": 0.5
+    },
+    "depletion_per_outing": 0.05,
+    "depletion_tau_days": 5,
+    "_depletion_note": "Doc 'Region depletion': each loot/hunt outing cuts that activity's yield in the region by 15%; it recovers toward 1 with tau = 5 game days.",
+    "yield_scale": 1.15,
+    "cost_cutting": {
+      "_note": "A player losing money over window_days whose wallet covers less than runway_days of running costs sells down one gear tier; at most one step per cooldown_days (forced step-downs wait half that). After a step-down, no upgrade for upgrade_hold_days, and only after a profitable window.",
+      "window_days": 14,
+      "runway_days": 10,
+      "cooldown_days": 14,
+      "upgrade_hold_days": 30
+    },
+    "start": {
+      "days": 4.469274
+    },
+    "food_buffer": {
+      "days": 1.117318
+    },
+    "smuggle_min_budget": {
+      "days": 1.117318
+    },
+    "smuggle_roi_exponent": 0.5,
+    "_early_game_note": "Early-game trap fix: Outer hunting x1.3 and tier-1 upkeep 3% let a starting player save for tier 2. Before, about 4 in 10 runs stalled at tier 1 for 30+ days. smuggle_roi_exponent 0.5: route choice weights return^0.5, so a slightly worse route still gets runners."
+  },
+  "starter_loan": {
+    "amount": {
+      "days": 2.793296
+    },
+    "networth_limit": {
+      "days": 1.675978
+    },
+    "cooldown_days": 14
+  },
+  "business_share": {
+    "price": {
+      "days": [
+        55.865922,
+        279.329609
+      ]
+    },
+    "share": 0.1,
+    "monthly_cap_of_price": 0.15,
+    "max_holdings": 3
+  },
+  "bounty": {
+    "daily_decay": 0.97,
+    "per_kill": 0.05,
+    "kill_cap": 0.25,
+    "kills_per_day": 0.5,
+    "hunters_after_days": 7,
+    "hunter_steal_chance_per_day": 0.25
+  },
+  "targets": {
+    "price_index_band": [
+      0.85,
+      1.35
+    ],
+    "max_income_share": 0.4,
+    "arbitrage_margin_band": [
+      0.05,
+      0.25
+    ],
+    "arbitrage_loophole": 0.4,
+    "cash_vs_kit_refresh_max": 3.0,
+    "money_supply_growth_max": 1.3,
+    "money_supply_window": [
+      30,
+      200
+    ],
+    "_money_note": "Zone money (traders + NPC wallets + player) may grow at most 1.3x between day 30 (after start-up) and day 200.",
+    "living": {
+      "_note": "Living-economy checks (model assumptions for bands).",
+      "smuggle_margin_band": [
+        0.05,
+        0.25
+      ],
+      "smuggle_loophole_share_max": 0.05,
+      "career_compare_day": 60,
+      "career_ratio_band": [
+        0.5,
+        1.5
+      ],
+      "npc_gini_band": [
+        0.3,
+        0.75
+      ],
+      "population_band": [
+        0.8,
+        1.2
+      ],
+      "raid_price_rise_min": 0.05,
+      "route_share_min": 0.1,
+      "routes": [
+        "order",
+        "cash",
+        "barter",
+        "contraband"
+      ],
+      "relay_dark_days_per_hub_year": [
+        1,
+        20
+      ],
+      "expedition_burn_per_year": [
+        0.1,
+        0.3
+      ],
+      "smuggle_speculation_share_max": 0.15,
+      "_speculation_note": "Design decision (2026-11-24): profiting from shortages and booms is a feature. Price loopholes are checked by the instant cross-hub probe (~0%); runs above 40% margin only need to stay a minority (<= 15%)."
+    },
+    "long_run": {
+      "_note": "Checked only when --days >= 600. Money values are real (inflation-adjusted).",
+      "min_days": 600,
+      "window_days": 50,
+      "after_day": 200,
+      "real_money_growth_max": 1.3,
+      "down_window_share_min": 0.2,
+      "cap_from_day": 400,
+      "liquid_band": {
+        "days": [
+          279.329609,
+          837.988827
+        ]
+      },
+      "liquid_p95_max": {
+        "days": 1117.318436
+      },
+      "player_drop": 0.1,
+      "hoarder_median_max": {
+        "days": 1117.318436
+      },
+      "hoarder_p95_max": {
+        "days": 1675.977654
+      },
+      "_hoarder_note": "Soft cap: a player who skips every voluntary sink may sit above 10k, but not run away."
+    },
+    "endgame_spend_ratio_min": 0.85,
+    "endgame_window": [
+      100,
+      200
+    ],
+    "_endgame_note": "Doc telemetry: endgame players must actually spend their money. Mixed player spends >= 85% of income in days 100-200.",
+    "networth_by_phase": {
+      "days": {
+        "Scavenger": 33.519553,
+        "Established": 83.798883,
+        "Veteran": 335.195531
+      }
+    },
+    "_networth_note": "Lowered ~10x: the doc's own income/cost rows cannot reach 2,500 / 12,000 / 40,000 in 5 / 15 / 30 game days.",
+    "phase_hours": {
+      "Scavenger": 10,
+      "Established": 30,
+      "Veteran": 60
+    },
+    "cycles": {
+      "_note": "Phase 1 gates. Money values are real (inflation-adjusted).",
+      "early_day": 80,
+      "early_money_max": {
+        "days": 7541.899441
+      },
+      "ramp_day": 600,
+      "ramp_money_band": {
+        "days": [
+          13407.821229,
+          20111.731844
+        ]
+      },
+      "cycle_window_days": 400,
+      "cycles_min": 2,
+      "cycle_amplitude": 0.2,
+      "smooth_days": 15,
+      "cycles_after_day": 100,
+      "distress_price_drop_min": 0.05,
+      "broke_share_max": 0.05,
+      "broke_streak_max": 10,
+      "price_index_band": [
+        0.55,
+        2.0
+      ],
+      "money_cycle_amplitude": 0.08,
+      "price_swing_band": [
+        0.95,
+        1.4
+      ]
+    },
+    "distribution": {
+      "_note": "Phase 2 gates (after after_day; NPC cash measured in days of needs).",
+      "after_day": 100,
+      "p10_days_min": 1.0,
+      "p99_vs_median_max": 8.0,
+      "gini_drift_max": 0.1
+    },
+    "thermostat": {
+      "_note": "Checked when the thermostat is enabled.",
+      "effort_mean_max": 0.2,
+      "saturated_at": 0.95,
+      "saturated_share_max": 0.01
+    }
+  },
+  "geography": {
+    "border": "Outer",
+    "travel_edges": [
+      [
+        "Outer",
+        "Farmlands",
+        0.5
+      ],
+      [
+        "Outer",
+        "Middle",
+        0.5
+      ],
+      [
+        "Farmlands",
+        "Industrial",
+        0.5
+      ],
+      [
+        "Middle",
+        "Industrial",
+        0.5
+      ],
+      [
+        "Middle",
+        "Deep",
+        0.5
+      ],
+      [
+        "Industrial",
+        "Lab",
+        0.5
+      ],
+      [
+        "Deep",
+        "Lab",
+        0.5
+      ]
+    ],
+    "import_cost_per_hop": 0.15,
+    "player_path": {
+      "1": "Outer",
+      "2": "Middle",
+      "3": "Deep"
+    },
+    "_note": "Import cost = 0.7 x base x (1 + 0.15 x hops from the border). Players progress along player_path.",
+    "baseline_strength": 0.5,
+    "_baseline_strength_note": "Scales every regional baseline toward 1x: m_eff = 1 + (m - 1) x strength."
+  },
+  "cycles": {
+    "_note": "Roadmap phase 1 (boom-and-bust). Remove this block to get the old stable economy.",
+    "growth": {
+      "_note": "Outside budgets (buyer cash pools) start at `start` of full and reach full by full_day; pop_start of squads are in the zone on day 0, the rest arrive over the ramp with their savings.",
+      "start": 0.45,
+      "full_day": 600,
+      "pop_start": 0.5,
+      "seller_start": 0.5
+    },
+    "wages": {
+      "_note": "NPC pay follows a moving average of living costs over adapt_days, not today's prices.",
+      "adapt_days": 40
+    },
+    "cobweb": {
+      "_note": "Producers plan output from a price average; the plan lands lag_days later.",
+      "price_ema_days": 15,
+      "elasticity": 1.5,
+      "clamp": [
+        0.3,
+        2.0
+      ],
+      "lag_days": {
+        "bread": 30,
+        "meat": 12,
+        "scrap": 15
+      },
+      "local_share_of_mid": 0.7,
+      "glut_room": 1.6
+    },
+    "distress": {
+      "_note": "Below sell_below_days of cash an NPC sells kit until it holds sell_up_to_days; above rebuy_above_days it buys one piece back per day.",
+      "sell_below_days": 2,
+      "sell_up_to_days": 4,
+      "rebuy_above_days": 6,
+      "kit": {
+        "ammo_packs": 6,
+        "vests": 1,
+        "rifles": 2
+      }
+    },
+    "broke": {
+      "_note": "Broke = less than one day of needs and no kit. After exit_after_days: die (die_share) or leave the zone. While broke, death risk is multiplied.",
+      "exit_after_days": 6,
+      "die_share": 0.5,
+      "desperate_death_mult": 5
+    },
+    "exports": {
+      "_note": "Caravans carry only part of a buyer's surplus out per trip (4 days), so gluts linger.",
+      "share_per_trip": 0.35
+    },
+    "spending": {
+      "_note": "Demand follows wealth: below ration_below_days of cash squads buy ration_mult of their basket, above comfort_above_days they buy comfort_mult.",
+      "ration_below_days": 1.5,
+      "ration_mult": 0.7,
+      "comfort_above_days": 6,
+      "comfort_mult": 1.3
+    },
+    "events": {
+      "_note": "Two-sided events: zone-wide gluts balance regional wars and blockades. Real stock arrives at every hub (traders pay import cost) plus a zone-wide price signal for `days`.",
+      "caravan": {
+        "days": 10,
+        "mult": 0.7,
+        "cats": [
+          "food",
+          "water",
+          "meds"
+        ],
+        "extra_stock_share": 0.5,
+        "scope": "zone",
+        "chance_per_day": 0.02
+      },
+      "arms_dump": {
+        "days": 10,
+        "mult": 0.7,
+        "cats": [
+          "ammo",
+          "weapons",
+          "armor"
+        ],
+        "extra_stock_share": 0.5,
+        "scope": "zone",
+        "chance_per_day": 0.02
+      }
+    },
+    "wholesale": {
+      "_note": "NPC wholesale caravans (phase 3 item, pulled forward): every every_days, if a hub's best bid beats another hub's lowest ask by more than min_margin after road costs (road_cost_per_day per travel day), a caravan moves up to max_units. Caps regional gaps without removing them.",
+      "every_days": 3,
+      "items": [
+        "rifle_t1",
+        "rifle_t3",
+        "vest_t3",
+        "ammo545_pack",
+        "ammo545_ap",
+        "medkit"
+      ],
+      "min_margin": 0.25,
+      "road_cost_per_day": 0.05,
+      "max_units": 4
+    }
+  },
+  "distribution": {
+    "_note": "Roadmap phase 2 (distribution). Needs the cycles block. Remove to get phase 1 only.",
+    "newcomer_wallet_sigma": 0.6,
+    "remit": {
+      "_note": "NPCs with more than above_days of cash send `share` of each day's pay home.",
+      "above_days": 3,
+      "share": 0.05
+    },
+    "luxury": {
+      "_note": "Above above_days of cash, NPCs spend share_of_surplus of the surplus per day at the hub bar; import_share of it leaves as import cost.",
+      "above_days": 6,
+      "share_of_surplus": 0.05,
+      "import_share": 0.6
+    },
+    "robbery": {
+      "_note": "Bandits rob squads holding more than above_days of cash (chance grows with wealth, x3 max).",
+      "above_days": 10,
+      "chance_per_day": 0.02,
+      "share": 0.3
+    },
+    "loans": {
+      "_note": "Bandit loan sharks. An NPC about to go broke borrows amount_days of needs; fee up front plus daily interest; repaid from cash above keep_days; unpaid after due_days -> killed (default_death_share) or flees. The player may take one when destitute (optional). Loan sharks don't lend to fresh rookies: the player offer starts at player_from_day (the starter loan covers the start).",
+      "amount_days": 4,
+      "fee": 0.25,
+      "interest_per_day": 0.01,
+      "keep_days": 2,
+      "due_days": 30,
+      "default_death_share": 0.5,
+      "player_take_below_ls": {
+        "days": 0.837989
+      },
+      "player_take_chance": 0.5,
+      "player_amount_ls": {
+        "days": 8.379888
+      },
+      "player_repay_above_ls": {
+        "days": 16.759777
+      },
+      "player_default_repair_ls": {
+        "days": 11.173184
+      },
+      "lender_reserve": 1.2,
+      "player_from_day": 60
+    },
+    "aid": {
+      "_note": "Light safety net: faction members pay `tax` of their pay into a treasury; a member about to go broke gets grant_days of needs. Loners and bandits get nothing. Treasuries are capped at cap_days of members' needs; the excess is spent outside the zone. A member gets aid at most once every cooldown_days (help, not a pension).",
+      "tax": 0.05,
+      "grant_days": 3,
+      "cap_days": 5,
+      "cooldown_days": 15
+    },
+    "labour": {
+      "_note": "Pay x (expected population at this point of the ramp / current population, 20-day average)^elasticity per region, normalized so the zone-wide average is 1.0 (only relative crowding between regions matters). Player contracts also follow the price index^player_price_pass_through.",
+      "ema_days": 20,
+      "elasticity": 1.0,
+      "clamp": [
+        0.6,
+        1.6
+      ],
+      "player_price_pass_through": 0.5,
+      "normalize": true
+    }
+  },
+  "economy": {
+    "_note": "Scale-free units. 1 day of living (D) = the basket below plus the bunk (survival.bunk_per_day). Every money value in this file is written as {\"days\": x}; units.resolved() turns it into LS (x * ls_per_day). Item prices come from effort: V0 = effort_days x (1 + risk premium of the danger tier), then all V0 are scaled so the basket costs exactly 1 D. A currency mod sets currency and ls_per_day only.",
+    "currency": "LS",
+    "ls_per_day": 17.9,
+    "basket": {
+      "bread": 3,
+      "canned": 1,
+      "water": 3
+    },
+    "risk_premium_by_tier": [
+      0.0,
+      0.3,
+      0.7
+    ],
+    "normalize_basket": true
+  },
+  "thermostat": {
+    "_note": "Soft thermostat (redesign step 5). Leans against runaway money or prices; 120-day smoothing keeps 2-4-month cycles untouched; dead band = no action inside the bands; levers are bounded. Off until the unit migration is confirmed.",
+    "enabled": false,
+    "smooth_days": 120,
+    "warmup_days": 60,
+    "money_per_stalker_days": [
+      70,
+      140
+    ],
+    "price_band": [
+      0.85,
+      1.3
+    ],
+    "kp": 1.5,
+    "ki": 0.02,
+    "integral_leak": 0.01,
+    "max_step": 0.02,
+    "levers": {
+      "budget": 0.3,
+      "arrivals": 0.3,
+      "event_tilt": 0.5,
+      "exports": 0.3,
+      "treasury": 0.3
+    }
+  },
+  "seasons": [
+    {
+      "name": "Autumn",
+      "signals": {
+        "food": 0.85
+      }
+    },
+    {
+      "name": "Winter",
+      "signals": {
+        "food": 1.2,
+        "meds": 1.15
+      }
+    },
+    {
+      "name": "Spring",
+      "signals": {
+        "creature": 0.9
+      }
+    },
+    {
+      "name": "Summer",
+      "signals": {
+        "water": 1.15
+      }
+    }
+  ],
+  "_seasons_note": "Zone-wide price signals per 50-day season, in order (Autumn, Winter, Spring, Summer). Moved here from world.py so mods and the Monte Carlo can reach them."
+}
